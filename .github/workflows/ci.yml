@@ -48,7 +48,7 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           encryption_key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
-      - uses: ZacSweers/kempt@e917eb7784f03aaeb45d103468150c24f7b7d20c # main
+      - uses: ZacSweers/kempt@3feb65c7b7a92958eed9511a71385d5d14546f61 # main
         with:
           cache: true
   Lint:
