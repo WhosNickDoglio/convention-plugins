@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Better support for major/minor version for compile SDK
+- Preliminary support for Android KMP library modules
 
 ## 0.5.0
 

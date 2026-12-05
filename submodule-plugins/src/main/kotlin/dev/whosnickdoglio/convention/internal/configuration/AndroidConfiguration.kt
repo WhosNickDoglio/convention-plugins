@@ -5,6 +5,7 @@ package dev.whosnickdoglio.convention.internal.configuration
 
 import com.android.build.api.dsl.ApplicationExtension
 import com.android.build.api.dsl.CommonExtension
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import com.android.build.api.dsl.LibraryExtension
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import java.io.File
@@ -13,6 +14,8 @@ import org.gradle.api.GradleException
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
 import org.gradle.api.artifacts.VersionCatalog
+import org.gradle.api.plugins.ExtensionAware
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 internal fun Project.configureAndroid() {
     val android =
@@ -56,6 +59,47 @@ internal fun Project.configureAndroid() {
 
         else -> {
             throw GradleException("Unknown Android extension")
+        }
+    }
+}
+
+internal fun Project.configureAndroidKmpLibrary() {
+    val libs = versionCatalog()
+    val baselineLintFile = file("lint-baseline.xml")
+    val namespace = this.path.replace("/", "").replace(":", "").replace("-", ".")
+    project.extensions.getByType(KotlinMultiplatformExtension::class.java).apply {
+        (this as ExtensionAware)
+            .extensions
+            .getByType(KotlinMultiplatformAndroidLibraryTarget::class.java)
+            .configureAndroidKmpLibrary(
+                libs = libs,
+                name = namespace,
+                baselineLintFile = baselineLintFile,
+            )
+    }
+}
+
+private fun KotlinMultiplatformAndroidLibraryTarget.configureAndroidKmpLibrary(
+    libs: VersionCatalog,
+    name: String,
+    baselineLintFile: File,
+) {
+
+    minSdk = libs.findVersion("min-sdk").get().requiredVersion.toInt()
+    namespace = name
+    lint.configure(baselineLintFile)
+    when (val sdk = libs.getCompileSdk()) {
+        is CompileSdk.Legacy -> {
+            compileSdk = sdk.version
+        }
+
+        is CompileSdk.Modern -> {
+            compileSdk {
+                this.version =
+                    release(sdk.major) {
+                        sdk.minor?.let { minor -> minorApiLevel = minor }
+                    }
+            }
         }
     }
 }
