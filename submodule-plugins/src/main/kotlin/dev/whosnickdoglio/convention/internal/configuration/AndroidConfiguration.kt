@@ -8,6 +8,7 @@ import com.android.build.api.dsl.CommonExtension
 import com.android.build.api.dsl.LibraryExtension
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import java.io.File
+import kotlin.jvm.optionals.getOrNull
 import org.gradle.api.GradleException
 import org.gradle.api.JavaVersion
 import org.gradle.api.Project
@@ -64,7 +65,11 @@ private fun ApplicationExtension.configure(
     libs: VersionCatalog,
     baselineFile: File,
 ) {
-    defaultConfig { targetSdk = libs.findVersion("target-sdk").get().requiredVersion.toInt() }
+    defaultConfig {
+        targetSdk {
+            release(libs.findVersion("target-sdk").get().requiredVersion.toInt())
+        }
+    }
 
     buildTypes { debug { matchingFallbacks += "release" } }
 
@@ -83,11 +88,48 @@ private fun CommonExtension.configureAndroid(
     baselineFile: File,
 ) {
     namespace = androidNameSpace
+    when (val sdk = libs.getCompileSdk()) {
+        is CompileSdk.Legacy -> {
+            compileSdk = sdk.version
+        }
 
-    compileSdk = libs.findVersion("compile-sdk").get().requiredVersion.toInt()
+        is CompileSdk.Modern -> {
+            compileSdk {
+                this.version =
+                    release(sdk.major) {
+                        sdk.minor?.let { minor -> minorApiLevel = minor }
+                    }
+            }
+        }
+    }
+
     defaultConfig.minSdk = libs.findVersion("min-sdk").get().requiredVersion.toInt()
 
     compileOptions.sourceCompatibility = JavaVersion.VERSION_17
     compileOptions.targetCompatibility = JavaVersion.VERSION_17
     lint.configure(baselineLineFile = baselineFile)
+}
+
+internal sealed interface CompileSdk {
+    data class Legacy(val version: Int) : CompileSdk
+
+    data class Modern(val major: Int, val minor: Int?) : CompileSdk
+}
+
+private fun VersionCatalog.getCompileSdk(): CompileSdk {
+    val prefix = "compile-sdk"
+    val legacy = findVersion(prefix).getOrNull()?.requiredVersion?.toInt()
+    return if (legacy != null) {
+        CompileSdk.Legacy(legacy)
+    } else {
+        val major = findVersion("$prefix-major").getOrNull()?.requiredVersion?.toInt()
+        val minor = findVersion("$prefix-minor").getOrNull()?.requiredVersion?.toInt()
+        if (major != null) {
+            CompileSdk.Modern(major, minor)
+        } else {
+            throw GradleException(
+                "Unknown Compile SDK, please set $prefix-major & $prefix-minor in your version catalog."
+            )
+        }
+    }
 }
