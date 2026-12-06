@@ -10,7 +10,7 @@ jdk = "27"
 jdkTarget = "17"
 
 [plugins]
-convention-gradle = { id = "dev.whosnickdoglio.convention.gradle", version = "0.5.0" }
+convention-gradle = { id = "dev.whosnickdoglio.convention.gradle", version = "0.6.0" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 lint = { id = "com.android.lint", version.ref = "agp" }
 doctor = { id = "com.osacky.doctor", version = "0.12.1" }
