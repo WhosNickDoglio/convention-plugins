@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>AbstractClassCanBeConcreteClass:AndroidConventionExtension.kt:AndroidApplicationConventionExtension$AndroidApplicationConventionExtension</ID>
+    <ID>AbstractClassCanBeConcreteClass:AndroidConventionExtension.kt:AndroidConventionExtension$AndroidConventionExtension</ID>
+    <ID>AbstractClassCanBeConcreteClass:AndroidConventionExtension.kt:AndroidLibraryConventionExtension$AndroidLibraryConventionExtension</ID>
+    <ID>AbstractClassCanBeConcreteClass:CoreConventionExtension.kt:CoreConventionExtension$CoreConventionExtension</ID>
+    <ID>AbstractClassCanBeConcreteClass:JvmConventionExtension.kt:JvmConventionExtension$JvmConventionExtension</ID>
+    <ID>AbstractClassCanBeConcreteClass:KmpConventionExtension.kt:KmpConventionExtension$KmpConventionExtension</ID>
+    <ID>AbstractClassCanBeConcreteClass:KmpConventionExtension.kt:TargetHandlerExtension$TargetHandlerExtension</ID>
+    <ID>AbstractClassCanBeConcreteClass:KoverHandler.kt:KoverHandler$KoverHandler</ID>
+    <ID>AbstractClassCanBeConcreteClass:PublishedHandler.kt:PublishedHandler$PublishedHandler</ID>
+    <ID>UnnecessaryApply:AndroidConfiguration.kt:apply { (this as ExtensionAware) .extensions .getByType(KotlinMultiplatformAndroidLibraryTarget::class.java) .configureAndroidKmpLibrary( libs = libs, name = namespace, baselineLintFile = baselineLintFile, ) }</ID>
+    <ID>UnnecessaryApply:KmpConventionExtension.kt:TargetHandlerExtension$apply { this.jvm() }</ID>
+    <ID>UnnecessaryApply:PublishedHandler.kt:PublishedHandler$apply { abiValidation() }</ID>
+    <ID>UnusedPrivateProperty:KmpConventionExtension.kt:TargetHandlerExtension$private val objects: ObjectFactory</ID>
+    <ID>UnusedVariable:AndroidApplicationProjectPlugin.kt:AndroidApplicationProjectPlugin$val convention = extensions.create("convention", AndroidApplicationConventionExtension::class.java)</ID>
+    <ID>UnusedVariable:AndroidLibraryProjectPlugin.kt:AndroidLibraryProjectPlugin$val convention = extensions.create("convention", AndroidLibraryConventionExtension::class.java)</ID>
+  </CurrentIssues>
+</SmellBaseline>
